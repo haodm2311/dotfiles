@@ -126,6 +126,15 @@ return {
                 end,
             })
 
+            vim.api.nvim_create_autocmd("FileType", {
+                pattern = { "c", "cpp" },
+                callback = function()
+                    vim.bo.indentexpr = ""
+                    vim.opt_local.cindent = true
+                    vim.opt_local.smartindent = false  -- already off, but explicit is safer
+                end,
+            })
+
             vim.lsp.enable({
                 -- 'ts_ls',
                 -- 'zls',

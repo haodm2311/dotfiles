@@ -25,7 +25,8 @@ return {
 				-- "zig",
        			"python",
                 "terraform",
-                "sql"
+                "sql",
+                "clangd"
 			},
 			sync_install = false,
 			highlight = { enable = true },
