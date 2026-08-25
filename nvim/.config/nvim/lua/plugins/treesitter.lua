@@ -26,7 +26,7 @@ return {
        			"python",
                 "terraform",
                 "sql",
-                "clangd"
+                -- "clangd"
 			},
 			sync_install = false,
 			highlight = { enable = true },

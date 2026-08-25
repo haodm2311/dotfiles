@@ -1,0 +1,15 @@
+theme = Atom
+font-family = "Cascadia Code"
+font-size = 14
+font-feature = "+calt"
+background-blur-radius = 0
+background-opacity = 0.95
+macos-titlebar-proxy-icon = hidden
+macos-titlebar-style = hidden
+title = ""
+cursor-opacity = 0.90
+copy-on-select = clipboard
+adjust-cursor-thickness = 1
+cursor-color = "#528bff"
+cursor-text = "#ffffff"
+cursor-style = block
