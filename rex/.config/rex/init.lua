@@ -76,8 +76,26 @@ rex.bind(leader .. ",", "client.tab.rename")
 rex.bind(leader .. "shift+7", "client.tab.close") -- &
 rex.bind(leader .. "s", "session.switch")
 rex.bind(leader .. "shift+4", "session.rename") -- $
+-- prefix 1-9 goes to that tab of the *current* session, like tmux.
+-- (client.tab.goto counts tabs across every session in the client, so in the
+-- second session its tabs would start at 3, 4, ...)
+-- The app decides which tab is shown (server-side session.focus_window doesn't
+-- move it), so queue the app's own session.select with the window to show.
+rex.action{
+  name  = "goto_session_tab",
+  title = "Go to Tab in Session",
+  keywords = "tab window select number index jump session",
+  args  = { index = "integer" },
+  run   = function(ctx, args)
+    local s, err = rex.session.view{}
+    if err ~= nil then error(err, 0) end
+    local w = (s.windows or {})[args.index or 1]
+    if not w then return end -- no such tab: do nothing
+    rex.client.queue("session.select", { session_id = s.session_id, window_id = w.window_id })
+  end,
+}
 for i = 1, 9 do -- tmux base-index 1
-  rex.bind(leader .. i, "client.tab.goto", { index = i })
+  rex.bind(leader .. i, "goto_session_tab", { index = i })
 end
 
 -- tmux copy mode (prefix [): Rex's native copy mode, vi keys and scrollback.
