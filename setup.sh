@@ -77,6 +77,15 @@ stow zsh
 
 stow aerospace
 
+echo "Stowing Rex config (keybindings, Files panel, theme)..."
+stow rex
+if [ -d /Applications/Rex.app ]; then
+  echo "Applying Rex appearance (quits and reopens Rex if it is running)..."
+  "$HOME/.config/rex/rex-appearance.sh" apply
+else
+  echo "Rex isn't installed; after installing it, run: ~/.config/rex/rex-appearance.sh apply"
+fi
+
 echo "Done."
 echo "Restart your terminal, then test:"
 echo "  nvim --version"

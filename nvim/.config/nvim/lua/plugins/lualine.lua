@@ -4,13 +4,30 @@ return {
         "nvim-tree/nvim-web-devicons",
     },
     config = function()
-        -- call the setup function with properties to define how our lualine will look
-        require("lualine").setup({
+        local in_rex = vim.env.REX_BLOCK ~= nil
+
+        -- Inside Rex, build the bar from the 16 ANSI colors so it follows the
+        -- Rex theme. Light and dark use different greys so the bar stays filled.
+        local function rex_theme()
+            local light = vim.o.background == "light"
+            local text = light and 15 or 0 -- text on a colored block
+            local b = { fg = 15, bg = 8 }
+            local c = light and { fg = 0, bg = 7 } or { fg = 7, bg = 0 }
+            local function mode(color)
+                return { a = { fg = text, bg = color, gui = "bold" }, b = b, c = c }
+            end
+            return {
+                normal = mode(4), insert = mode(2), visual = mode(5),
+                replace = mode(1), command = mode(3),
+                inactive = { a = { fg = 8, bg = c.bg }, b = { fg = 8, bg = c.bg }, c = { fg = 8, bg = c.bg } },
+            }
+        end
+
+        local config = {
             options = {
                 -- Use web devicons if you have a nerdfont installed
                 icons_enabled = true,
-                -- Set the theme to dracula, lualine documentation has other themes available as well
-                theme = "dracula",
+                theme = in_rex and rex_theme() or "dracula",
                 -- Separate components of lua line with chevrons
                 component_separators = { left = "", right = "" },
                 -- Separate sections with solid triangles
@@ -67,6 +84,18 @@ return {
             winbar = {},
             inactive_winbar = {},
             extensions = { "quickfix", "man", "fugitive" },
-        })
+        }
+        require("lualine").setup(config)
+
+        -- Rebuild the bar when Rex switches between light and dark.
+        if in_rex then
+            vim.api.nvim_create_autocmd("OptionSet", {
+                pattern = "background",
+                callback = function()
+                    config.options.theme = rex_theme()
+                    require("lualine").setup(config)
+                end,
+            })
+        end
     end,
 }

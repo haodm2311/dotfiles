@@ -1,0 +1,24 @@
+# Aurora Glass: a slate/teal dark palette in the style of Herdr's default look.
+# Import in Rex: Settings > Themes > Import Theme, then pick it as the Dark theme.
+background = #1f2930
+foreground = #d5dde2
+cursor-color = #e6edf0
+cursor-text = #1f2930
+selection-background = #2f4450
+selection-foreground = #eef3f5
+palette = 0=#26333b
+palette = 1=#e07a7a
+palette = 2=#7cc7a4
+palette = 3=#cfc56e
+palette = 4=#7aa6d8
+palette = 5=#a990d6
+palette = 6=#6cc4c9
+palette = 7=#a9b8c1
+palette = 8=#4f6470
+palette = 9=#ee9393
+palette = 10=#98dcbb
+palette = 11=#e2d98c
+palette = 12=#98bde6
+palette = 13=#c0a9e6
+palette = 14=#8ad8dc
+palette = 15=#eef3f5
