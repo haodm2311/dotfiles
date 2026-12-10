@@ -105,6 +105,44 @@ source $ZSH/oh-my-zsh.sh
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
+# Vi mode for command-line editing
+bindkey -v
+export KEYTIMEOUT=15  # 150ms window to type jk (also how long Esc waits); raise if jk feels missed
+bindkey -M viins 'jk' vi-cmd-mode   # jk -> normal mode, like in nvim
+bindkey '^R' history-incremental-search-backward
+
+# Share vi registers with the macOS clipboard (like nvim's clipboard=unnamedplus):
+# y/d/c/x/s copy to the clipboard, p/P paste from it.
+if (( $+commands[pbcopy] )); then
+  function _vi_clip_copy { zle .$WIDGET; printf '%s' "$CUTBUFFER" | pbcopy }
+  for w in vi-yank vi-yank-whole-line vi-yank-eol vi-delete vi-delete-char \
+           vi-kill-eol vi-change vi-change-eol vi-change-whole-line vi-substitute; do
+    zle -N $w _vi_clip_copy
+  done
+  function _vi_clip_paste { CUTBUFFER="$(pbpaste)"; zle .$WIDGET }
+  zle -N vi-put-after _vi_clip_paste
+  zle -N vi-put-before _vi_clip_paste
+  unset w
+fi
+
+# Cursor shape: block in normal mode, bar in insert mode
+function zle-keymap-select {
+  if [[ $KEYMAP == vicmd ]]; then
+    printf '\e[2 q'
+  else
+    printf '\e[6 q'
+  fi
+}
+zle -N zle-keymap-select
+function zle-line-init {
+  (( ${+terminfo[smkx]} )) && echoti smkx   # keep oh-my-zsh's keypad mode (Home/End/PgUp keys)
+  printf '\e[6 q'                           # each new prompt starts in insert mode
+}
+zle -N zle-line-init
+preexec_cursor_reset() { printf '\e[2 q' }   # restore block cursor for programs like nvim
+autoload -Uz add-zsh-hook
+add-zsh-hook preexec preexec_cursor_reset
+
 alias python=python3.12
 alias v=nvim
 alias ll=ls
