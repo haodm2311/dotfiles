@@ -24,6 +24,18 @@ return {
                 fzf = { ["ctrl-q"] = "select-all+accept" },
             },
         })
+        -- The global terminal-mode <C-h/j/k/l> maps (haodm/keymaps.lua) would
+        -- steal these keys from fzf's terminal buffer; pass them through so
+        -- <C-j>/<C-k> move down/up the result list.
+        vim.api.nvim_create_autocmd("FileType", {
+            pattern = "fzf",
+            callback = function(ev)
+                for _, key in ipairs({ "<C-h>", "<C-j>", "<C-k>", "<C-l>" }) do
+                    vim.keymap.set("t", key, key, { buffer = ev.buf, nowait = true })
+                end
+            end,
+        })
+
         vim.keymap.set("n", "<leader>ff", fzf.files, { desc = "Find Files" })
         vim.keymap.set("n", "<leader>pf", fzf.git_files, { desc = "Find Git Files" })
         vim.keymap.set("n", "<leader>fg", fzf.live_grep, { desc = "Live Grep" })
