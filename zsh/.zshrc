@@ -111,6 +111,12 @@ export KEYTIMEOUT=15  # 150ms window to type jk (also how long Esc waits); raise
 bindkey -M viins 'jk' vi-cmd-mode   # jk -> normal mode, like in nvim
 bindkey '^R' history-incremental-search-backward
 
+# vv in normal mode: open the current command in nvim; save and quit to put it back at the prompt
+autoload -Uz edit-command-line
+function _edit_command_in_nvim { local VISUAL=nvim; zle edit-command-line }
+zle -N _edit_command_in_nvim
+bindkey -M vicmd 'vv' _edit_command_in_nvim
+
 # Share vi registers with the macOS clipboard (like nvim's clipboard=unnamedplus):
 # y/d/c/x/s copy to the clipboard, p/P paste from it.
 if (( $+commands[pbcopy] )); then
