@@ -8,6 +8,10 @@
 	<string>fade</string>
 	<key>Workspace.appearance</key>
 	<string>dark</string>
+	<key>Workspace.cursorShader</key>
+	<string>blaze</string>
+	<key>Workspace.cursorShadersEnabled</key>
+	<true/>
 	<key>Workspace.customThemes</key>
 	<data>
 	W3siY3JlYXRlZEF0Ijo4MTg0MTQxMzIuODUxNDgxLCJpZCI6ImN1c3RvbS01NkFFODg2
